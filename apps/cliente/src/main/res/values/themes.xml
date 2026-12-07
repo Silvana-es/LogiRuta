@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LogiRutaCliente" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/logiruta_primario</item>
+        <item name="colorPrimaryDark">@color/logiruta_primario_oscuro</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="conductor_primario">#C25E00</color>
+    <color name="conductor_primario_oscuro">#8A4200</color>
+    <color name="icono_fondo">#C25E00</color>
+</resources>

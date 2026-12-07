@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LogiRuta Conductor</string>
+    <string name="login_titulo">Acceso de repartidores</string>
+    <string name="login_aviso">Uso exclusivo de personal de LogiRuta. En producción el acceso se hace con SSO corporativo y MFA; esta versión de demostración valida el formato localmente.</string>
+    <string name="hint_correo">Correo corporativo (@logiruta.mx)</string>
+    <string name="hint_codigo_mfa">Código MFA de 6 dígitos</string>
+    <string name="btn_entrar">Entrar</string>
+    <string name="error_correo">Usa tu correo corporativo @logiruta.mx</string>
+    <string name="error_mfa">El código debe tener 6 dígitos</string>
+    <string name="titulo_ruta">Ruta del día</string>
+    <string name="btn_iniciar_ruta">Iniciar ruta</string>
+    <string name="btn_detener_ruta">Detener ruta</string>
+    <string name="btn_evidencia">Evidencia de entrega (foto)</string>
+    <string name="btn_validacion">Validación previa a producción</string>
+    <string name="estado_inactivo">Ruta detenida. No se comparte tu ubicación.</string>
+    <string name="estado_activo">Ruta activa: compartiendo ubicación con la empresa</string>
+    <string name="ubicacion_ultima">Última ubicación: %1$.5f, %2$.5f</string>
+    <string name="esperando_gps">Esperando señal GPS...</string>
+    <string name="permiso_necesario">Se necesita el permiso de ubicación para compartir tu ruta</string>
+    <string name="solo_primer_plano">Sin permiso de segundo plano: la ubicación se comparte mientras la notificación de la ruta esté activa</string>
+    <string name="evidencia_ok">Evidencia capturada (demo: no se envía a ningún servidor)</string>
+    <string name="divulgacion_titulo">Ubicación durante tus entregas</string>
+    <string name="divulgacion_mensaje">LogiRuta Conductor usa tu ubicación aunque la app esté cerrada o en segundo plano para compartir tu ruta en tiempo real con la empresa durante tu jornada. Se detiene al finalizar la ruta.</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="ahora_no">Ahora no</string>
+    <string name="canal_ruta">Ruta en curso</string>
+    <string name="notif_ruta_titulo">LogiRuta Conductor</string>
+    <string name="notif_ruta_texto">Compartiendo tu ruta durante la jornada</string>
+    <string name="titulo_validacion">Validación previa</string>
+    <string name="validacion_encabezado">Checklist de validación (LogiRuta Conductor v%1$s)</string>
+    <string name="validacion_ok">RESULTADO: listo para distribución privada</string>
+    <string name="validacion_pendiente">RESULTADO: hay puntos pendientes</string>
+</resources>

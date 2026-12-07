@@ -1,0 +1,5 @@
+# Certificados y perfiles de iOS compartidos en un repositorio privado y cifrado.
+git_url(ENV["MATCH_GIT_URL"])
+storage_mode("git")
+type("appstore")
+app_identifier(["mx.logiruta.cliente", "mx.logiruta.conductor"])

@@ -1,0 +1,27 @@
+name: Release iOS (plantilla)
+
+# PLANTILLA: requiere los proyectos de Xcode en ios/Cliente y ios/Conductor.
+# Los ejecutores macOS consumen mas minutos que los de Linux.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  testflight:
+    runs-on: macos-latest
+    env:
+      MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_KEY_CONTENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: IPA de Cliente a TestFlight
+        run: bundle exec fastlane ios beta_cliente
+      - name: IPA de Conductor a TestFlight
+        run: bundle exec fastlane ios beta_conductor

@@ -1,0 +1,21 @@
+# Compilacion y IDE
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Firmas y credenciales: NUNCA se suben al repositorio (reporte, seccion 11.7)
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*service-account*.json
+play-key*.json
+AuthKey_*.p8
+fastlane/report.xml
+fastlane/*.env
+.env

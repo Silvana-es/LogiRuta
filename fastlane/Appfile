@@ -1,0 +1,7 @@
+# Las credenciales NO se escriben aqui: llegan por variables de entorno / secretos de GitHub.
+json_key_file(ENV["PLAY_JSON_KEY_PATH"]) # cuenta de servicio de Google Play con permisos minimos
+
+for_platform :ios do
+  team_id(ENV["APPLE_TEAM_ID"])
+  # Llave de API de App Store Connect con rol limitado (no se usan contrasenas personales)
+end

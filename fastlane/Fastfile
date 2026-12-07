@@ -1,0 +1,92 @@
+default_platform(:android)
+
+# ---------------------------------------------------------------------------
+# ANDROID  (proyecto de Gradle en la raiz: modulos :apps:cliente y :apps:conductor)
+# Variables de entorno esperadas (secretos de GitHub): KEYSTORE_PATH, KEYSTORE_PASSWORD,
+# KEY_ALIAS, KEY_PASSWORD, PLAY_JSON_KEY_PATH, FIREBASE_APP_ID_CONDUCTOR, BUILD_NUMBER
+# ---------------------------------------------------------------------------
+platform :android do
+  desc "Pruebas unitarias y lint de ambas apps"
+  lane :test do
+    gradle(task: ":core:testDebugUnitTest")
+    gradle(task: ":apps:cliente:lintDebug")
+    gradle(task: ":apps:conductor:lintDebug")
+  end
+
+  desc "Pruebas internas: APK firmado del Conductor a Firebase App Distribution"
+  lane :beta_conductor do
+    gradle(task: ":apps:conductor:assembleRelease")
+    firebase_app_distribution(
+      app: ENV["FIREBASE_APP_ID_CONDUCTOR"],
+      groups: "pilotos-repartidores",
+      release_notes: "Version piloto",
+      android_artifact_path: lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH]
+    )
+  end
+
+  desc "Conductor: AAB a Google Play (app privada de la organizacion), pista interna"
+  lane :release_conductor do
+    gradle(task: ":apps:conductor:bundleRelease")
+    upload_to_play_store(
+      package_name: "mx.logiruta.conductor",
+      track: "internal",
+      json_key: ENV["PLAY_JSON_KEY_PATH"],
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    )
+  end
+
+  desc "Cliente: AAB a Google Play (pruebas internas)"
+  lane :release_cliente do
+    gradle(task: ":apps:cliente:bundleRelease")
+    upload_to_play_store(
+      package_name: "mx.logiruta.cliente",
+      track: "internal",
+      json_key: ENV["PLAY_JSON_KEY_PATH"],
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    )
+  end
+
+  desc "Cliente: promover de pruebas internas a produccion con despliegue escalonado (10%)"
+  lane :promote_cliente do
+    upload_to_play_store(
+      package_name: "mx.logiruta.cliente",
+      track: "internal",
+      track_promote_to: "production",
+      rollout: "0.1",
+      json_key: ENV["PLAY_JSON_KEY_PATH"],
+      skip_upload_apk: true,
+      skip_upload_aab: true
+    )
+  end
+end
+
+# ---------------------------------------------------------------------------
+# iOS  (PLANTILLA: requiere los proyectos de Xcode en ios/Cliente y ios/Conductor,
+# que no forman parte de este proyecto de Android Studio)
+# Variables: MATCH_GIT_URL, MATCH_PASSWORD, APP_STORE_CONNECT_KEY_ID,
+# APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_CONTENT
+# ---------------------------------------------------------------------------
+platform :ios do
+  before_all do
+    app_store_connect_api_key(
+      key_id: ENV["APP_STORE_CONNECT_KEY_ID"],
+      issuer_id: ENV["APP_STORE_CONNECT_ISSUER_ID"],
+      key_content: ENV["APP_STORE_CONNECT_KEY_CONTENT"],
+      is_key_content_base64: true
+    )
+  end
+
+  desc "Cliente: IPA a TestFlight"
+  lane :beta_cliente do
+    match(type: "appstore", app_identifier: "mx.logiruta.cliente", readonly: true)
+    gym(project: "ios/Cliente/Cliente.xcodeproj", scheme: "Cliente", export_method: "app-store")
+    pilot(skip_waiting_for_build_processing: true)
+  end
+
+  desc "Conductor: IPA a TestFlight (se distribuye despues como App personalizada)"
+  lane :beta_conductor do
+    match(type: "appstore", app_identifier: "mx.logiruta.conductor", readonly: true)
+    gym(project: "ios/Conductor/Conductor.xcodeproj", scheme: "Conductor", export_method: "app-store")
+    pilot(skip_waiting_for_build_processing: true)
+  end
+end

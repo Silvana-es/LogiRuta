@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LogiRuta Cliente</string>
+    <string name="titulo_principal">Rastrea tu paquete</string>
+    <string name="hint_codigo">Código de rastreo (ej. LR-1001)</string>
+    <string name="btn_rastrear">Rastrear</string>
+    <string name="codigo_vacio">Escribe un código de rastreo</string>
+    <string name="envio_no_encontrado">No encontramos un envio con ese código</string>
+    <string name="seccion_programar">Programar entrega</string>
+    <string name="btn_programar">Elegir fecha de entrega</string>
+    <string name="primero_rastrea">Primero rastrea un paquete</string>
+    <string name="entrega_programada">Entrega programada para %1$s (paquete %2$s)</string>
+    <string name="seccion_notificaciones">Notificaciones</string>
+    <string name="btn_notificaciones">Activar avisos de estado</string>
+    <string name="notif_activas">Notificaciones activadas</string>
+    <string name="notif_denegadas">Notificaciones desactivadas. La app sigue funcionando.</string>
+    <string name="canal_nombre">Estado del envio</string>
+    <string name="notif_titulo">Paquete %1$s</string>
+    <string name="seccion_ubicacion">Confirmar dirección de entrega</string>
+    <string name="explicacion_ubicacion">Usamos tu ubicación aproximada, solo mientras la app está abierta, para confirmar tu dirección. Es opcional.</string>
+    <string name="btn_ubicacion">Usar mi ubicación aproximada</string>
+    <string name="ubicacion_denegada">Sin ubicación. Puedes escribir tu dirección manualmente.</string>
+    <string name="ubicacion_no_disponible">Ubicación aproximada no disponible por ahora</string>
+    <string name="ubicacion_ok">Ubicación aproximada: %1$.3f, %2$.3f</string>
+    <string name="btn_validacion">Validación previa a producción</string>
+    <string name="btn_privacidad">Política de privacidad</string>
+    <string name="titulo_validacion">Validación previa</string>
+    <string name="titulo_privacidad">Privacidad</string>
+    <string name="validacion_encabezado">Checklist de validación (LogiRuta Cliente v%1$s)</string>
+    <string name="validacion_ok">RESULTADO: listo para producción</string>
+    <string name="validacion_pendiente">RESULTADO: hay puntos pendientes</string>
+    <string name="privacidad_texto">LogiRuta Cliente solo recopila los datos necesarios para rastrear tus paquetes y avisarte de su estado.\n\n- Ubicación: aproximada y solo mientras usas la app, si tú lo autorizas. Nunca en segundo plano.\n- Notificaciones: solo avisos del estado de tus envios.\n- No vendemos ni compartimos tus datos con terceros ajenos al servicio de entrega.\n- Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO) escribiendo a privacidad@logiruta.mx.\n\nEl texto completo está en la política de privacidad publicada en linea.</string>
+    <string name="btn_abrir_politica">Abrir política completa</string>
+</resources>
